@@ -1,0 +1,24 @@
+payload_status: 1
+gripper_type: 4.0
+payload_mass: 3.96973102
+safety_type: 1.0
+
+payload_com:
+  x: 0.00358747
+  y: 0.00044584
+  z: 0.12563689
+
+payload_moi:
+  Ixx: 0.01659560
+  Iyy: 0.01662356
+  Izz: 0.00474263
+  Ixy: 0.00002350
+  Ixz: 0.00058936
+  Iyz: 0.00004238
+
+ft_type: 2.0
+
+ft_rot:
+  R1: [-1.0, 0.0, 0.0]
+  R2: [0.0, 1.0, 0.0]
+  R3: [0.0, 0.0, -1.0]
