@@ -10,16 +10,6 @@
 
   <!-- FT sensor offset from Link_6 (used to compute combined offset when FT absent) -->
   <xacro:property name="ft_z" value="0.0265"/>
-  <xacro:macro name="arm_joint_interface" params="joint_name lower upper">
- <joint name="${joint_name}">
-   <command_interface name="position">
-     <param name="min">${lower}</param>
-     <param name="max">${upper}</param>
-   </command_interface>
-   <state_interface name="position"/>
-   <state_interface name="velocity"/>
- </joint>
-</xacro:macro>
 
   <link
     name="base_link">
@@ -117,7 +107,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1" />
+      velocity="3.0" />
   </joint>
   <link
     name="Link_2">
@@ -175,7 +165,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1.0" />
+      velocity="3.0" />
   </joint>
   <link
     name="Link_3">
@@ -233,7 +223,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1.0" />
+      velocity="3.0" />
   </joint>
   <link
     name="Link_4">
@@ -291,7 +281,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1.0" />
+      velocity="3.0" />
   </joint>
   <link
     name="Link_5">
@@ -349,7 +339,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1.0" />
+      velocity="3.0" />
   </joint>
 
   <link
@@ -408,7 +398,7 @@
       lower="-3.14"
       upper="3.14"
       effort="80"
-      velocity="1.0" />
+      velocity="3.0" />
   </joint>
 
 
@@ -1017,321 +1007,9 @@
       <mimic joint="gripper_finger_joint" multiplier="-1.0" offset="0"/>
     </joint>
   </xacro:if>
-  <ros2_control name="SyncroSystem" type="system">
- <hardware>
-   <plugin>gz_ros2_control/GazeboSimSystem</plugin>
- </hardware>
- <xacro:arm_joint_interface joint_name="Joint_1" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="Joint_2" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="Joint_3" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="Joint_4" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="Joint_5" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="Joint_6" lower="-3.14" upper="3.14"/>
- <xacro:arm_joint_interface joint_name="gripper_finger_joint" lower="-1.1" upper="0.28"/>
- <xacro:arm_joint_interface joint_name="left_link_2_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="left_link_3_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="left_link_4_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="right_link_1_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="right_link_2_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="right_link_3_joint" lower="-1.57" upper="1.57"/>
- <xacro:arm_joint_interface joint_name="right_link_4_joint" lower="-1.57" upper="1.57"/>
-</ros2_control>
 
-   <gazebo>
- <self_collide>false</self_collide>
- <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-   <parameters>$(find sim_gazebo)/config/syncro_controllers.yaml</parameters>
- </plugin>
-</gazebo>
-<!-- ========================================= -->
-<!-- WORLD                                    -->
-<!-- ========================================= -->
+<xacro:include filename="$(find addverb_cobot_description)/urdf/scene.xacro"/>
+<xacro:include filename="$(find addverb_cobot_description)/urdf/camera.xacro"/>
+<xacro:include filename="$(find addverb_cobot_description)/urdf/syncro_ros2_control.xacro"/>
 
-<link name="world"/>
-
-<joint name="world_to_table" type="fixed">
-  <parent link="world"/>
-  <child link="table_link"/>
-  <origin xyz="0 0 0" rpy="0 0 0"/>
-</joint>
-
-
-<!-- ========================================= -->
-<!-- TABLE                                    -->
-<!-- ========================================= -->
-
-<link name="table_link">
-
-  <visual>
-    <origin xyz="0 0 0.875" rpy="0 0 0"/>
-    <geometry>
-      <box size="1.4 0.48 0.025"/>
-    </geometry>
-    <material name="table_color">
-      <color rgba="0.5 0.5 0.5 1"/>
-    </material>
-  </visual>
-  <collision>
-    <origin xyz="0 0 0.875" rpy="0 0 0"/>
-    <geometry>
-      <box size="1.4 0.48 0.025"/>
-    </geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="-0.65 -0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </visual>
-  <collision>
-    <origin xyz="-0.65 -0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="0.65 -0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </visual>
-  <collision>
-    <origin xyz="0.65 -0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="-0.65 0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </visual>
-  <collision>
-    <origin xyz="-0.65 0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="0.65 0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </visual>
-  <collision>
-    <origin xyz="0.65 0.24 0.425" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.05 0.85"/></geometry>
-  </collision>
-
-  <inertial>
-    <mass value="5.0"/>
-    <inertia ixx="1.0" ixy="0" ixz="0" iyy="1.0" iyz="0" izz="1.0"/>
-  </inertial>
-
-</link>
-
-
-<!-- ========================================= -->
-<!-- ROBOT MOUNTED ON TABLE                   -->
-<!-- ========================================= -->
-
-<joint name="table_to_robot" type="fixed">
-  <parent link="world"/>
-  <child link="base_link"/>
-  <origin xyz="0.5 0 0.875" rpy="0 0 1.57079"/>
-</joint>
-
-
-<!-- ========================================= -->
-<!-- CYLINDER (the peg to insert) — BLACK     -->
-<!-- ========================================= -->
-
-<link name="cylinder_link">
-  <visual>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <geometry>
-      <cylinder radius="0.018" length="0.07"/>
-    </geometry>
-    <material name="black">
-      <color rgba="0.05 0.05 0.05 1"/>
-    </material>
-  </visual>
-  <collision>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <geometry>
-      <cylinder radius="0.018" length="0.07"/>
-    </geometry>
-    <surface>
-      <friction>
-        <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
-      </friction>
-      <contact>
-        <ode><kp>1e6</kp><kd>50</kd></ode>
-      </contact>
-    </surface>
-  </collision>
-  <inertial>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <mass value="0.08"/>
-    <inertia ixx="2.1e-5" ixy="0.0" ixz="0.0" iyy="2.1e-5" iyz="0.0" izz="1.6e-5"/>
-  </inertial>
-</link>
-
-<joint name="world_to_cylinder" type="fixed">
-  <parent link="world"/>
-  <child link="cylinder_link"/>
-  <origin xyz="0.0 -0.05 0.91" rpy="0 0 0"/>
-</joint>
-
-
-<!-- ========================================= -->
-<!-- PEG-HOLE BLOCK — BLACK                   -->
-<!-- ========================================= -->
-
-<link name="peg_link">
-
-  <visual>
-    <origin xyz="-0.0225 0 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.005 0.05 0.03"/></geometry>
-    <material name="red"><color rgba="0.08 0.0 0.0 1"/></material>
-  </visual>
-  <collision>
-    <origin xyz="-0.0225 0 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.005 0.05 0.03"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="0.0225 0 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.005 0.05 0.03"/></geometry>
-    <material name="red"><color rgba="0.08 0.0 0.0 1"/></material>
-  </visual>
-  <collision>
-    <origin xyz="0.0225 0 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.005 0.05 0.03"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="0 -0.0225 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.005 0.03"/></geometry>
-    <material name="red"><color rgba="0.08 0.0 0.0 1"/></material>
-  </visual>
-  <collision>
-    <origin xyz="0 -0.0225 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.005 0.03"/></geometry>
-  </collision>
-
-  <visual>
-    <origin xyz="0 0.0225 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.005 0.03"/></geometry>
-    <material name="red"><color rgba="0.08 0.0 0.0 1"/></material>
-  </visual>
-  <collision>
-    <origin xyz="0 0.0225 0.015" rpy="0 0 0"/>
-    <geometry><box size="0.05 0.005 0.03"/></geometry>
-  </collision>
-
-  <inertial>
-    <origin xyz="0 0 0.015"/>
-    <mass value="0.05"/>
-    <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
-  </inertial>
-
-</link>
-
-<joint name="world_to_peg" type="fixed">
-  <parent link="world"/>
-  <child link="peg_link"/>
-  <origin xyz="0.0 0.09 0.89" rpy="0 0 0"/>
-</joint>
-
-<!-- ================= CAMERA MOUNT LINK ================= -->
-<!-- ================= CAMERA MOUNT LINK ================= -->
-<link name="camera_link">
-  <inertial>
-    <origin xyz="0 0 0"/>
-    <mass value="0.05"/>
-    <inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0"/>
-  </inertial>
-
-  <!-- RECTANGLE -->
-  <visual>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <geometry>
-      <box size="0.10 0.08 0.003"/>
-    </geometry>
-    <material name="black">
-      <color rgba="0.05 0.05 0.0 1"/>
-    </material>
-  </visual>
-  <collision>
-    <origin xyz="0 0 0" rpy="0 0 0"/>
-    <geometry>
-      <box size="0.10 0.08 0.003"/>
-    </geometry>
-  </collision>
-
-  <!-- SEMICIRCLE (approximated as a thin cylinder) -->
-  <visual>
-    <origin xyz="0.05 0 0" rpy="0 0 0"/>
-    <geometry>
-      <cylinder radius="0.04" length="0.003"/>
-    </geometry>
-    <material name="black">
-      <color rgba="0.05 0.05 0.05 1"/>
-    </material>
-  </visual>
-  <collision>
-    <origin xyz="0.05 0 0" rpy="0 0 0"/>
-    <geometry>
-      <cylinder radius="0.04" length="0.003"/>
-    </geometry>
-  </collision>
-</link>
-
-<joint name="camera_mount_joint" type="fixed">
-  <parent link="FT_sensor"/>
-  <child link="camera_link"/>
-  <origin xyz="0.00 0.05 0.052" rpy="3.14159 0 -1.5708"/>
-</joint>
-
-<joint name="camera_sensor_joint" type="fixed">
-  <parent link="FT_sensor"/>
-  <child link="camera_sensor_link"/>
-  <origin xyz="0.027438 0.088786 0.079324" rpy="-3.10442 -1.557926 -2.204745"/>
-</joint>
-
-
-
-<link name="camera_sensor_link">
-  <inertial>
-    <mass value="0.001"/>
-    <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-  </inertial>
-</link>
-
-<gazebo reference="camera_sensor_link">
-  <sensor name="rgbd_camera" type="rgbd_camera">
-    <pose>0 0 0 0 0 0</pose>
-    <always_on>true</always_on>
-    <visualize>true</visualize>
-    <update_rate>30</update_rate>
-    <camera>
-      <horizontal_fov>1.047</horizontal_fov>
-      <image>
-        <width>640</width>
-        <height>480</height>
-        <format>RGB_INT8</format>
-      </image>
-      <clip>
-        <near>0.1</near>
-        <far>10.0</far>
-      </clip>
-    </camera>
-    <depth_camera>
-      <clip>
-        <near>0.1</near>
-        <far>10.0</far>
-      </clip>
-      <point_cloud>true</point_cloud>
-    </depth_camera>
-  </sensor>
-</gazebo>
-
-<gazebo>
-  <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
-    <render_engine>ogre2</render_engine>
-  </plugin>
-</gazebo>
 </robot>
-
