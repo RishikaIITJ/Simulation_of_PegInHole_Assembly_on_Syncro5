@@ -12,10 +12,8 @@ A ROS2 + Ignition Gazebo simulation of vision-guided peg-in-hole assembly with t
 
 - Ubuntu 22.04
 - ROS2 Humble
-
 - ros2_control and ros2_controllers
-- `pymoveit2`
-- Python packages: `numpy` <<FILL: add open3d / scikit-learn / opencv, whichever perception_pkg imports>>
+- Python packages: `numpy` `opencv`
 
 ## Installation
 
