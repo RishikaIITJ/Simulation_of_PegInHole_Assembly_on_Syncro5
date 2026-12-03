@@ -4,7 +4,7 @@
   <name>pick_place_pkg</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="ubuntu22@todo.todo">ubuntu22</maintainer>
+  <maintainer email="goyalrishika123@gmail.com">RishikaGoyal</maintainer>
   <license>Apache-2.0</license>
 
   <test_depend>ament_copyright</test_depend>
