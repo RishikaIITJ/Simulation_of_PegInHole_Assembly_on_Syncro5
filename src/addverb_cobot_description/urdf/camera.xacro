@@ -1,7 +1,7 @@
-<!-- Added by Rishika: RGB-D camera mounted on the FT sensor (falls back to Link_6 if no FT sensor) -->
-
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<!-- Added by Rishika: RGB-D camera mounted on the FT sensor (falls back to Link_6 if no FT sensor) -->
 
 <xacro:property name="cam_parent" value="${'FT_sensor' if has_ft else 'Link_6'}"/>
 <xacro:property name="cam_z" value="${0.0 if has_ft else ft_z}"/>
@@ -56,7 +56,7 @@
 <joint name="camera_sensor_joint" type="fixed">
   <parent link="${cam_parent}"/>
   <child link="camera_sensor_link"/>
-  <origin xyz="0.027438 0.088786 ${0.079324 + cam_dz}" rpy="-3.10442 -1.557926 -2.204745"/> <!-- values derived from hand eye calibration matrix-->
+  <origin xyz="0.027438 0.088786 ${0.079324 + cam_z}" rpy="-3.10442 -1.557926 -2.204745"/> <!-- values derived from hand eye calibration matrix-->
 </joint>
 
 <link name="camera_sensor_link">
