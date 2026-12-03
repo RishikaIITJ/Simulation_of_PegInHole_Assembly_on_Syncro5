@@ -13,8 +13,8 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='ubuntu22',
-    maintainer_email='ubuntu22@todo.todo',
+    maintainer='Rishika Goyal',
+    maintainer_email='goyalrishika123@gmail.com',
     description='TODO: Package description',
     license='TODO: License declaration',
     extras_require={
