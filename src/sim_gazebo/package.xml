@@ -4,7 +4,7 @@
   <name>sim_gazebo</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="ubuntu22@todo.todo">ubuntu22</maintainer>
+  <maintainer email="goyalrishika123@gmail.com">RishikaGoyal</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>ros_gz_sim</depend>
