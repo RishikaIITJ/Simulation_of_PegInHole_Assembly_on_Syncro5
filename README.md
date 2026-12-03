@@ -53,7 +53,7 @@ Open each of these in a separate terminal.
 4. **Start pick and place:**
    ```bash
    cd cobot_ros2_ws
-   ros2 run pick_place_pkg ik_pick_and_place
+   ros2 run pick_place_pkg pick_and_place_node
    ```
 
 ## Changes made to the original Syncro 5 files
