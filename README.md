@@ -25,11 +25,11 @@ A ROS2 + Ignition Gazebo simulation of vision-guided peg-in-hole assembly with t
    cd ~/cobot_ros2_ws
    git clone https://github.com/RishikaIITJ/Simulation_of_PegInHole_Assembly_on_Syncro5.git .
    ```
-4. Install the remaining dependencies:
+2. Install the remaining dependencies:
    ```bash
    rosdep install --from-paths src --ignore-src -r -y
    ```
-5. Build:
+3. Build:
    ```bash
    colcon build --symlink-install
    source install/setup.bash
