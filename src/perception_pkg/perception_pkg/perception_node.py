@@ -54,7 +54,7 @@ class GeometricPerceptionNode(Node):
         image_sub = message_filters.Subscriber(self, Image, self.image_topic)
         depth_sub = message_filters.Subscriber(self, Image, self.depth_topic)
         self.ts = message_filters.ApproximateTimeSynchronizer([image_sub, depth_sub], queue_size=10, slop=0.1)
-        self.ts.registerCallback(self.image_depth)
+        self.ts.registerCallback(self.perception_callback)
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -138,93 +138,62 @@ class GeometricPerceptionNode(Node):
         t.transform.translation.y = float(position[1])
         t.transform.translation.z = float(position[2])
         t.transform.rotation.w = 1.0
-
         self.tf_broadcaster.sendTransform(t)
-
-    
-    # Debug
   
-    def draw_debug(self, img, contour, centroid, color, label):
+    def draw_boundary(self, img, contour, centroid, color, label):
         cv2.drawContours(img, [contour], -1, color, 2)
         c = (int(centroid[0]), int(centroid[1]))
         cv2.circle(img, c, 4, color, -1)
-        cv2.putText(
-            img, label, (c[0] - 30, c[1] - 15),
-            cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2
-        )
+        cv2.putText(img, label, (c[0]-30,c[1]-15),cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
 
-    def publish_debug(self, img, header):
+    def publish_debug_image(self, img, header):
         msg = self.bridge.cv2_to_imgmsg(img, encoding='bgr8')
         msg.header = header
         self.debug_pub.publish(msg)
 
-    # ------------------------------------------------------------------
-    # Main callback
-    # ------------------------------------------------------------------
-
-    def image_depth(self, img_msg, depth_msg):
-
+    def perception_callback(self, img_msg, depth_msg):
         if self.K is None:
             return
-
         bgr = self.bridge.imgmsg_to_cv2(img_msg, desired_encoding='bgr8')
         depth = self.bridge.imgmsg_to_cv2(depth_msg, desired_encoding='32FC1')
-
         debug_img = bgr.copy()
         red = self.red_mask(bgr)
 
-        # ---------------- Hole ----------------
-        hole_c, hole_ctr = self.detect_hole(red)
-
-        if hole_c is None:
-            self.get_logger().warn('Hole not detected (no red region found).')
+        # Hole Block
+        hole_contour, hole_center = self.detect_hole(red)
+        if hole_contour is None:
+            self.get_logger().warn('Hole not detected')
         else:
-            u, v = hole_ctr
-
-            # small disc around the centroid: depth of what is seen
-            # through the hole (table surface)
+            u, v = hole_center
             disc = np.zeros(depth.shape, np.uint8)
             cv2.circle(disc, (int(u), int(v)), self.pixel_radius, 1, -1)
             d = self.mask_depth(depth, disc)
-
-            self.draw_debug(debug_img, hole_c, hole_ctr, (0, 0, 255), 'HOLE')
-
+            self.draw_boundary(debug_img, hole_contour, hole_center, (0, 0, 255), 'HOLE')
             if d is None:
-                self.get_logger().warn('No valid depth at hole centroid.')
+                self.get_logger().warn('No valid depth of hole.')
             else:
                 hole_base = self.to_base_frame(self.pixel_to_camera(u, v, d))
                 if hole_base is not None:
-                    self.publish_tf('base_link', 'perceived_hole', hole_base)
-                    self.get_logger().info(f'HOLE in base_link = {hole_base}')
+                    self.get_logger().info(f'Coordinates of HOLE in base_link = {hole_base}')
 
-        # ---------------- Peg ----------------
-        peg_c, peg_ctr = self.detect_peg(bgr, red)
-
-        if peg_c is None:
+        # Peg 
+        peg_contour, peg_center = self.detect_peg(bgr, red)
+        if peg_contour is None:
             self.get_logger().warn('Peg not detected.')
         else:
-            u, v = peg_ctr
-
-            # median depth over the whole peg blob (top face)
+            u, v = peg_center
             blob = np.zeros(depth.shape, np.uint8)
-            cv2.drawContours(blob, [peg_c], -1, 1, -1)
+            cv2.drawContours(blob, [peg_contour], -1, 1, -1)
             d = self.mask_depth(depth, blob)
-
-            self.draw_debug(
-                debug_img, peg_c, peg_ctr, (0, 255, 0), f'Peg'
-            )
-
+            self.draw_boundary(debug_img, peg_contour, peg_center, (0, 255, 0), f'Peg')
             if d is None:
-                self.get_logger().warn('No valid depth on peg.')
+                self.get_logger().warn('No valid depth of peg.')
             else:
                 peg_base = self.to_base_frame(self.pixel_to_camera(u, v, d))
                 if peg_base is not None:
-                    # we measured the top face, move down to the peg center
                     peg_base[2] -= self.peg_top_to_center
-                    self.publish_tf('base_link', 'perceived_cylinder', peg_base)
-                    self.get_logger().info(f'PEG in base_link = {peg_base}')
-
-        self.publish_debug(debug_img, img_msg.header)
+                    self.get_logger().info(f'Coordinates of PEG in base_link = {peg_base}')
+        self.publish_debug_image(debug_img, img_msg.header)
 
 def main():
     rclpy.init()
