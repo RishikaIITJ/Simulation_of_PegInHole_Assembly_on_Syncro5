@@ -1,8 +1,7 @@
-<!-- Added by Rishika: ros2_control and gz_ros2_control plugin for Gazebo simulation only. -->
-
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+<!-- Added by Rishika: ros2_control and gz_ros2_control plugin for Gazebo simulation only. -->
 <gazebo>
  <self_collide>false</self_collide>
  <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
