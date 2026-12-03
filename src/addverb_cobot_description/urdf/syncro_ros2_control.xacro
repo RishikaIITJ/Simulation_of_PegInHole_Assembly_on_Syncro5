@@ -1,0 +1,47 @@
+<!-- Added by Rishika: ros2_control and gz_ros2_control plugin for Gazebo simulation only. -->
+
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<gazebo>
+ <self_collide>false</self_collide>
+ <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+   <parameters>$(find sim_gazebo)/config/syncro_controllers.yaml</parameters>
+ </plugin>
+</gazebo>
+
+<xacro:macro name="arm_joint_interface" params="joint_name lower upper">
+  <joint name="${joint_name}">
+    <command_interface name="position">
+      <param name="min">${lower}</param>
+      <param name="max">${upper}</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+</xacro:macro>
+
+  <ros2_control name="SyncroSystem" type="system">
+ <hardware>
+   <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+ </hardware>
+ <xacro:arm_joint_interface joint_name="Joint_1" lower="-3.14" upper="3.14"/>
+ <xacro:arm_joint_interface joint_name="Joint_2" lower="-3.14" upper="3.14"/>
+ <xacro:arm_joint_interface joint_name="Joint_3" lower="-3.14" upper="3.14"/>
+ <xacro:arm_joint_interface joint_name="Joint_4" lower="-3.14" upper="3.14"/>
+ <xacro:arm_joint_interface joint_name="Joint_5" lower="-3.14" upper="3.14"/>
+ <xacro:arm_joint_interface joint_name="Joint_6" lower="-3.14" upper="3.14"/>
+
+
+<xacro:arm_joint_interface joint_name="gripper_finger_joint" lower="-1.1" upper="0.28"/>
+<xacro:arm_joint_interface joint_name="left_link_2_joint" lower="-1.57" upper="1.57"/>
+<xacro:arm_joint_interface joint_name="left_link_3_joint" lower="-1.57" upper="1.57"/>
+<xacro:arm_joint_interface joint_name="left_link_4_joint" lower="-1.57" upper="1.57"/>
+<xacro:arm_joint_interface joint_name="right_link_1_joint" lower="-1.57" upper="1.57"/>
+<xacro:arm_joint_interface joint_name="right_link_2_joint" lower="-1.57" upper="1.57"/>
+<xacro:arm_joint_interface joint_name="right_link_3_joint" lower="-1.57" upper="1.57"/>
+ <xacro:arm_joint_interface joint_name="right_link_4_joint" lower="-1.57" upper="1.57"/>
+</ros2_control>
+
+   
+</robot>
