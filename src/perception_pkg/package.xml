@@ -4,7 +4,7 @@
   <name>perception_pkg</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="goyalrishika123@gmail.com">Rishika_Goyal</maintainer>
+  <maintainer email="goyalrishika123@gmail.com">RishikaGoyal</maintainer>
   <license>TODO: License declaration</license>
 
   <depend>rclpy</depend>
