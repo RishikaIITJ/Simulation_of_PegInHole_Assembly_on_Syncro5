@@ -24,8 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-		'pick_and_place = pick_place_pkg.pickplace:main',
-                'ik_pick_and_place = pick_place_pkg.pick_place:main',
+                'pick_and_place_node = pick_place_pkg.pick_place:main',
         ],
     },
 )
