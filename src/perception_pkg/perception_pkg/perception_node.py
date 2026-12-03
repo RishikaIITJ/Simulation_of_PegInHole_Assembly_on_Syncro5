@@ -123,10 +123,13 @@ class GeometricPerceptionNode(Node):
         p.header.frame_id = 'Link_6'
         p.header.stamp = self.get_clock().now().to_msg()
         p.point.x, p.point.y, p.point.z = map(float, p_link6)
-
-        transform = self.tf_buffer.lookup_transform('base_link','Link_6',rclpy.time.Time())
-        out = tf2_geometry_msgs.do_transform_point(p, transform)
-        return np.array([out.point.x, out.point.y, out.point.z])
+        try:
+            transform = self.tf_buffer.lookup_transform('base_link','Link_6',rclpy.time.Time())
+            out = tf2_geometry_msgs.do_transform_point(p, transform)
+            return np.array([out.point.x, out.point.y, out.point.z])
+        except Exception as e:
+            self.get_logger().error(f'Link_6 -> base_link transformation failed: {e}')
+            return None
 
     def publish_tf(self, parent, child, position):
         t = TransformStamped()
@@ -174,6 +177,7 @@ class GeometricPerceptionNode(Node):
             else:
                 hole_base = self.to_base_frame(self.pixel_to_camera(u, v, d))
                 if hole_base is not None:
+                    self.publish_tf('base_link', 'perceived_hole', hole_base)
                     self.get_logger().info(f'Coordinates of HOLE in base_link = {hole_base}')
 
         # Peg 
@@ -192,6 +196,7 @@ class GeometricPerceptionNode(Node):
                 peg_base = self.to_base_frame(self.pixel_to_camera(u, v, d))
                 if peg_base is not None:
                     peg_base[2] -= self.peg_top_to_center
+                    self.publish_tf('base_link', 'perceived_peg', peg_base)
                     self.get_logger().info(f'Coordinates of PEG in base_link = {peg_base}')
         self.publish_debug_image(debug_img, img_msg.header)
 
